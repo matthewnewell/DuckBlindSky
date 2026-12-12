@@ -1,0 +1,42 @@
+[
+  {
+    "file": "blind-mallard-pass.json",
+    "name": "Single mallard pass",
+    "scene": "marsh"
+  },
+  {
+    "file": "blind-decoys.json",
+    "name": "Mallards working the decoys",
+    "scene": "marsh"
+  },
+  {
+    "file": "blind-geese-v.json",
+    "name": "Canada geese in a V",
+    "scene": "marsh"
+  },
+  {
+    "file": "blind-crossing.json",
+    "name": "Crossing mallards",
+    "scene": "marsh"
+  },
+  {
+    "file": "blind-open-morning.json",
+    "name": "Open morning",
+    "scene": "marsh"
+  },
+  {
+    "file": "airport-single.json",
+    "name": "Single arrival",
+    "scene": "airfield"
+  },
+  {
+    "file": "airport-stream.json",
+    "name": "Arrival stream, 90 s spacing",
+    "scene": "airfield"
+  },
+  {
+    "file": "airport-busy.json",
+    "name": "Busy hour",
+    "scene": "airfield"
+  }
+]

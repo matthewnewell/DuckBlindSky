@@ -1,0 +1,7 @@
+{
+  "mallard": { "name": "Mallard", "shape": "duck", "wingspan": 0.9, "cruise": 20, "speedVar": 0.15, "wingbeat": 5, "alt": [25, 120], "weave": 6, "flock": [1, 6], "formation": "bunch", "color": "#2a281f" },
+  "canada_goose": { "name": "Canada goose (migratory)", "shape": "goose", "wingspan": 1.6, "cruise": 18, "speedVar": 0.06, "wingbeat": 2.6, "alt": [150, 600], "weave": 1.5, "flock": [5, 15], "formation": "v", "color": "#1c1b16" },
+  "narrowbody": { "name": "Narrow-body jet (A320 / 737 class)", "shape": "plane", "wingspan": 35, "length": 38, "cruise": 70, "speedVar": 0.02, "wingbeat": 0, "alt": [900, 1800], "weave": 6, "flock": [1, 1], "formation": "single", "color": "#2b2e33" },
+  "widebody": { "name": "Wide-body jet (787 class)", "shape": "plane", "wingspan": 60, "length": 57, "cruise": 76, "speedVar": 0.02, "wingbeat": 0, "alt": [1200, 2400], "weave": 5, "flock": [1, 1], "formation": "single", "color": "#25282c" },
+  "regional": { "name": "Regional jet", "shape": "plane", "wingspan": 26, "length": 31, "cruise": 68, "speedVar": 0.03, "wingbeat": 0, "alt": [800, 1500], "weave": 8, "flock": [1, 1], "formation": "single", "color": "#30333a" }
+}

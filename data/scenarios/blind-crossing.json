@@ -1,0 +1,87 @@
+{
+  "format": "duckblind-scenario/1",
+  "name": "Crossing mallards",
+  "description": "Two single mallards cross at almost the same height. A test of association: watch for an ID swap.",
+  "seed": {
+    "traffic": 104,
+    "sensor": 1104
+  },
+  "duration_s": 75,
+  "environment": {
+    "scene": "marsh",
+    "cloud_cover": 0.35,
+    "wind_mps": [
+      4,
+      0
+    ],
+    "observer_height_m": 1.5,
+    "decoys_center": [
+      -7.5,
+      -20.7
+    ],
+    "view": {
+      "yaw": 205,
+      "pitch": 10,
+      "fov": 55
+    }
+  },
+  "sensor": {
+    "range_m": 800,
+    "scan": "full",
+    "sector_width_deg": 90,
+    "sector_center_deg": 200,
+    "period_s": 2,
+    "sigma_range_m": 3,
+    "sigma_az_deg": 0.5,
+    "sigma_alt_m": 3,
+    "pd": 0.95,
+    "clutter_per_scan": 0.5,
+    "degrade": 0.3
+  },
+  "tracker": {
+    "alpha": 0.6,
+    "beta": 0.3,
+    "confirm_hits": 3,
+    "coast_scans": 3,
+    "gate_sigma": 4,
+    "max_speed_mps": 40,
+    "max_accel_mps2": 8
+  },
+  "traffic": {
+    "mode": "off",
+    "every_s": 60,
+    "profiles": []
+  },
+  "targets": [
+    {
+      "profile": "mallard",
+      "count": 1,
+      "start_s": 0,
+      "generate": {
+        "type": "pass",
+        "bearing": 200,
+        "offset": 0,
+        "alt": [
+          50,
+          50,
+          50
+        ]
+      }
+    },
+    {
+      "profile": "mallard",
+      "count": 1,
+      "start_s": 0,
+      "generate": {
+        "type": "pass",
+        "bearing": 290,
+        "offset": 0,
+        "alt": [
+          52,
+          52,
+          52
+        ]
+      }
+    }
+  ]
+}

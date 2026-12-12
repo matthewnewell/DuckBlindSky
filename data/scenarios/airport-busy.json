@@ -1,0 +1,65 @@
+{
+  "format": "duckblind-scenario/1",
+  "name": "Busy hour",
+  "description": "Random arrivals every 60 s for 20 minutes, set by the traffic seed.",
+  "seed": {
+    "traffic": 203,
+    "sensor": 1203
+  },
+  "duration_s": 1200,
+  "environment": {
+    "scene": "airfield",
+    "cloud_cover": 0.35,
+    "wind_mps": [
+      4,
+      0
+    ],
+    "observer_height_m": 20,
+    "runway": {
+      "threshold": [
+        900,
+        -1200
+      ],
+      "heading": 0,
+      "length": 3000,
+      "width": 45
+    },
+    "view": {
+      "yaw": 178,
+      "pitch": 3,
+      "fov": 30
+    }
+  },
+  "sensor": {
+    "range_m": 20000,
+    "scan": "sector",
+    "sector_width_deg": 45,
+    "sector_center_deg": 180,
+    "period_s": 4,
+    "sigma_range_m": 60,
+    "sigma_az_deg": 0.15,
+    "sigma_alt_m": 30,
+    "pd": 0.95,
+    "clutter_per_scan": 1,
+    "degrade": 0.3
+  },
+  "tracker": {
+    "alpha": 0.5,
+    "beta": 0.2,
+    "confirm_hits": 4,
+    "coast_scans": 3,
+    "gate_sigma": 4,
+    "max_speed_mps": 150,
+    "max_accel_mps2": 3
+  },
+  "traffic": {
+    "mode": "interval",
+    "every_s": 60,
+    "profiles": [
+      "narrowbody",
+      "widebody",
+      "regional"
+    ]
+  },
+  "targets": []
+}
