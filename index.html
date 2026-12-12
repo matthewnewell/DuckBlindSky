@@ -64,20 +64,50 @@ small,.note{font-size:13px;color:var(--mute)}
   #runstate.warn{background:var(--acc)}#runstate.done{background:var(--green)}
 }
 @media (max-width:640px){#scen{flex:1 1 100%;order:5;margin-inline-start:0}}
+.top{position:relative}
+@media (min-width:641px){.top{flex-wrap:nowrap}.top>*{flex-shrink:0}#scen{flex:0 1 260px;min-width:110px}}
+.ubtn .un2{margin-inline-start:4px}
+@media (max-width:1000px){.ubtn .un2{display:none}}
+.ubtn{cursor:pointer;min-height:26px;font-size:12px;background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.help.pop.upop{left:auto;right:10px;top:52px;width:min(440px,calc(100vw - 20px))}
+@media (max-width:780px){.modes a{padding:6px 8px}#runstate{display:none}#scen{min-width:84px}}
+.upop h3{margin:0 0 4px}
+.ulist{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
+.ulist li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel)}
+.ulist li span{font-size:13px}.ulist li b{color:var(--mute);font-weight:600;margin-inline-end:6px}
+.ulist button{min-height:30px;flex:none}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:18px 20px;max-width:min(520px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{margin:0 0 8px;font-size:17px}
+dialog p{margin:0 0 14px;color:var(--mute)}
+dialog .row button.primary{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:650}
+.trow{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px 10px;align-items:end;padding:10px 12px;background:var(--panel2);border-radius:8px;margin-bottom:8px}
+.trow .tnum{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:13px}
+.trow .tnum button{min-height:28px;font-size:12px}
+.pool{display:flex;flex-wrap:wrap;gap:4px 16px}
+.chip.muted{color:var(--mute)}
 #banner{background:var(--acc);color:var(--onacc);font-weight:600;padding:10px 14px}
 </style>
 <header class="top">
   <a class="brand" href="#about" title="About Duck Blind Sky (?)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="var(--green)" stroke-width="1.6"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="var(--green)" stroke-width="1.2" opacity=".6"/><path d="M12 12 L19 5" stroke="var(--acc)" stroke-width="2" stroke-linecap="round"/></svg><span>Duck Blind Sky</span></a>
-  <nav class="modes" aria-label="Mode"><a href="#run" data-mode="run">Run</a><a href="#setup" data-mode="setup">Setup</a><a href="#analyze" data-mode="analyze">Analyze</a></nav>
+  <nav class="modes" aria-label="Mode"><a href="#run" data-mode="run">Run</a><a href="#setup" data-mode="setup">Configure</a><a href="#analyze" data-mode="analyze">Analyze</a></nav>
   <select id="scen" aria-label="Scenario"></select>
   <div class="transport">
     <button id="play" aria-pressed="true" title="Play or pause (Space)">Pause</button>
-    <div class="seg" id="speed" role="group" aria-label="Time speed"><button data-v="1" aria-pressed="true">1×</button><button data-v="4">4×</button><button data-v="16">16×</button><button data-v="64">64×</button></div>
-    <select id="speedSel" aria-label="Time speed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option><option value="64">64×</option></select>
+    <div class="seg" id="speed" role="group" aria-label="Time speed"><button data-v="0.25" aria-label="0.25×">¼×</button><button data-v="0.5" aria-label="0.5×">½×</button><button data-v="1" aria-pressed="true">1×</button><button data-v="2">2×</button><button data-v="4">4×</button><button data-v="8">8×</button></div>
+    <select id="speedSel" aria-label="Time speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
     <button id="reset" class="ib" title="Reset run (R)" aria-label="Reset run"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Reset</span></button>
     <button id="toend" class="ib" title="Run to end (E)" aria-label="Run to end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l9 7-9 7z" fill="currentColor"/><path d="M18 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="lbl">Run to end</span></button>
   </div>
   <div class="clock"><span id="runinfo">0.0 / 0 s</span><span id="runstate" class="chip">clean run</span></div>
+  <button id="unsaved" class="chip warn ubtn" aria-haspopup="dialog" aria-controls="unsavedPop" aria-expanded="false" hidden></button>
+  <div class="help pop upop" id="unsavedPop" role="dialog" aria-label="Unsaved work" hidden>
+    <h3>Not saved to a file yet</h3>
+    <p class="note">The app stores nothing between sessions. These disappear when you close or reload this tab unless you export them.</p>
+    <ul id="uList" class="ulist"></ul>
+    <div class="row" id="uAllRow" hidden><button id="uAllObj">Download all objects in one file</button></div>
+    <p class="note" id="umsg" role="status"></p>
+  </div>
 </header>
 <div id="banner" role="alert" hidden></div>
 
@@ -100,6 +130,9 @@ button.swap{position:absolute;right:6px;bottom:6px;min-height:28px;padding:0 10p
 .hint{position:absolute;left:12px;bottom:10px;font-size:12px;color:#d9cfb2;pointer-events:none}
 .pip .hint{display:none}
 #runend{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(10,12,14,.85);color:#ffd9c2;padding:8px 14px;border-radius:8px;font-weight:600;font-size:14px;z-index:4;pointer-events:none}
+#m-run .card,.card.grp{position:relative}
+#m-run .ch{margin-bottom:8px}
+.help.pop{position:absolute;left:8px;right:8px;top:46px;z-index:5;max-height:60vh;overflow:auto;border:1px solid var(--line);box-shadow:0 10px 28px rgba(0,0,0,.35)}
 .side{grid-column:2;grid-row:1/3;overflow:auto;display:grid;gap:10px;align-content:start}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 .rd{display:grid;grid-template-columns:auto 1fr 1fr;gap:2px 12px;font-size:13px;font-variant-numeric:tabular-nums}
@@ -149,7 +182,13 @@ tr.on td{color:var(--acc);font-weight:600}
     <div class="card" id="readout"><h3>Nothing selected</h3></div>
     <div class="card"><h3>Tracker score</h3><div class="score" id="score"></div></div>
     <div class="card">
-      <h3>Conditions and view</h3>
+      <div class="ch"><h3>Conditions and view</h3><button class="info" aria-expanded="false" aria-controls="h-cond" title="What these settings do">i</button></div>
+      <div class="help pop" id="h-cond" role="dialog" aria-label="About conditions and view" hidden><dl>
+        <dt>Radar degrade</dt><dd>One knob for bad conditions, like weather or a tired radar. It scales all the radar errors set in Configure at once. At 100%, errors are four times larger, detection falls by just over half, and up to 7 extra clutter plots appear per scan. It's less precise than Configure but quicker for stress tests. The line under the slider shows the values in use now.</dd>
+        <dt>Cloud cover</dt><dd>Changes only the picture. Clouds hide targets in the observer view, but the radar sees through them.</dd>
+        <dt>Field of view</dt><dd>Zoom for the observer view. Scrolling on the view does the same.</dd>
+        <dt>Follow and show truth</dt><dd>Display only. Follow turns the view to keep the selected target in sight. Truth draws the real positions on the scope in orange.</dd>
+      </dl><p class="note">Run and Configure edit the same scenario, so they never conflict. Configure sets the radar's baseline errors, and degrade scales them. Changing degrade mid-run marks the run as edited, and saving the scenario keeps it.</p></div>
       <label class="sl"><span>Radar degrade <output id="degv"></output></span><input type="range" id="degrade" min="0" max="100" value="30"></label>
       <p class="note" id="degnote"></p>
       <label class="sl"><span>Cloud cover (visual only) <output id="cloudv"></output></span><input type="range" id="cloud" min="0" max="100" value="35"></label>
@@ -197,6 +236,24 @@ textarea{width:100%;min-height:200px;font:13px/1.4 ui-monospace,Consolas,monospa
 .file input{position:absolute;opacity:0;width:1px;height:1px}
 .file:focus-within{outline:2px solid var(--acc);outline-offset:2px}
 .wide{grid-column:1/-1}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ch h3,.ch h4{margin:0}
+button.info{min-height:0;width:28px;height:28px;padding:0;border-radius:50%;font-weight:700;font-size:13px;line-height:1;color:var(--mute);flex:none}
+button.info[aria-expanded=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.help{background:var(--panel2);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45}
+.help dl{margin:0;display:grid;gap:7px}
+.help dt{font-weight:650}
+.help dd{margin:0;color:var(--mute)}
+.subnav{justify-self:start}
+.subnav button{padding:0 16px}
+.ofs{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+label.nf select{width:100%}
+input[type=text]{width:100%;min-height:36px;font-size:16px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);padding:0 8px}
+input[type=color]{width:100%;height:36px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);padding:2px 4px;cursor:pointer}
+.row.end{align-items:end}
+.pc.cur{outline:2px solid var(--acc);outline-offset:-2px}
+.pc .ch{margin-bottom:2px}
+.pc p.note{margin:6px 0 8px}
 </style>
 <style>
 #m-about{padding:0}
@@ -244,8 +301,8 @@ kbd{font:600 12px ui-monospace,Consolas,monospace;padding:2px 7px;border:1px sol
   <div class="hero">
     <div>
       <h2>Watch a radar find, follow and sometimes lose its targets.</h2>
-      <p class="lede">Duck Blind Sky is a test bench for learning radar tracking. Birds over a duck blind or jets on approach fly scripted, repeatable scenarios. A simulated radar reports what it sees, noise and all, and a tracker tries to make sense of it. Every track is scored against the truth.</p>
-      <div class="cta"><a class="go" href="#run">Start watching</a><a href="#setup">Change the radar</a><a href="#analyze">See the scores</a></div>
+      <p class="lede">Duck Blind Sky is a test bench for learning radar tracking. Birds over a duck blind or jets on approach fly scripted, repeatable scenarios. A simulated radar reports what it sees, noise and all, and a tracker tries to make sense of it.</p>
+      <div class="cta"><a class="go" href="#run">Run</a><a href="#setup">Configure</a><a href="#analyze">Analyze</a></div>
     </div>
     <div class="radar-art" aria-hidden="true">
       <svg viewBox="0 0 400 400">
@@ -278,7 +335,7 @@ kbd{font:600 12px ui-monospace,Consolas,monospace;padding:2px 7px;border:1px sol
     <p class="lead">Switch with the tabs at the top, or press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd>.</p>
     <div class="cols3">
       <div class="card"><h4>Run</h4><p>The radar scope, with the observer's 3D view as an inset. Tap a target to compare its true position with the tracker's estimate, and watch the score build.</p><a href="#run">Open Run</a></div>
-      <div class="card"><h4>Setup</h4><p>Change the radar's range, scan, sweep time and errors, the tracker's gains and gates, the random traffic, and the bird and aircraft profiles.</p><a href="#setup">Open Setup</a></div>
+      <div class="card"><h4>Configure</h4><p>Change the radar's range, scan, sweep time and errors, the tracker's gains and gates, the random traffic, and the bird and aircraft profiles.</p><a href="#setup">Open Configure</a></div>
       <div class="card"><h4>Analyze</h4><p>The final scorecard, a chart of track error over time, saving and loading scenarios, and exports of the truth, plots and tracks as CSV.</p><a href="#analyze">Open Analyze</a></div>
     </div>
   </div></div>
@@ -315,7 +372,7 @@ kbd{font:600 12px ui-monospace,Consolas,monospace;padding:2px 7px;border:1px sol
         <kbd>R</kbd><span>Reset the run with the same seeds, so it repeats exactly</span>
         <kbd>E</kbd><span>Run to the end instantly</span>
         <kbd>S</kbd><span>Swap the scope and the observer view</span>
-        <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span><span>Run, Setup, Analyze</span>
+        <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span><span>Run, Configure, Analyze</span>
         <kbd>?</kbd><span>This page</span>
       </div>
     </div>
@@ -329,13 +386,20 @@ kbd{font:600 12px ui-monospace,Consolas,monospace;padding:2px 7px;border:1px sol
   <div class="band"><div class="band-in foot">Duck Blind Sky is open source under the MIT License. Flight figures are approximate and all data is synthetic. Scenario format and scoring definitions are in <code>docs/REFERENCE.md</code>.</div></div>
 </section>
 
-<section class="mode page" id="m-setup" aria-label="Setup" hidden>
+<section class="mode page" id="m-setup" aria-label="Configure" hidden>
   <div class="page-in">
-    <div class="page-head"><h2>Setup</h2><p id="sub"></p></div>
+    <div class="page-head"><h2>Configure</h2><p id="sub"></p></div>
     <p class="note">These settings change the current scenario. Changing a sensor or tracker setting mid-run marks the run as edited; press Reset for a clean, repeatable run, and save the scenario in Analyze to keep the settings.</p>
-    <div class="grid">
+    <div class="seg subnav" id="subnav" role="group" aria-label="Configure section"><button data-sub="sub-radar" aria-pressed="true">Radar and tracker</button><button data-sub="sub-objects" aria-pressed="false">Objects</button><button data-sub="sub-scen" aria-pressed="false">Scenarios</button></div>
+    <div class="grid" id="sub-radar">
       <div class="card grp">
-        <h3>Run</h3>
+        <div class="ch"><h3>Run</h3><button class="info" aria-expanded="false" aria-controls="h-run" title="What these settings do">i</button></div>
+        <div class="help pop" id="h-run" role="dialog" aria-label="About run settings" hidden><dl>
+          <dt>Traffic seed</dt><dd>Fixes the flight paths and any random traffic. The same seed flies the same birds or jets every time.</dd>
+          <dt>Sensor seed</dt><dd>Fixes the radar's noise, missed looks and clutter. Change it (or press New sensor seed) to replay the same flights with fresh noise: a good check on whether a result was luck.</dd>
+          <dt>Duration</dt><dd>How long the run lasts before the scores are final.</dd>
+          <dt>Add random pass</dt><dd>Adds one random target now. The run is marked as edited, and a saved scenario keeps the pass.</dd>
+        </dl><p class="note">Seed changes take effect when you press Reset.</p></div>
         <div class="nfs">
           <label class="nf"><span>Traffic seed</span><input type="number" id="seedT" min="1" step="1"></label>
           <label class="nf"><span>Sensor seed</span><input type="number" id="seedS" min="1" step="1"></label>
@@ -344,7 +408,13 @@ kbd{font:600 12px ui-monospace,Consolas,monospace;padding:2px 7px;border:1px sol
         <div class="row"><button id="renoise">New sensor seed</button><button id="rand">Add random pass</button></div>
       </div>
       <div class="card grp">
-        <h3>Radar coverage</h3>
+        <div class="ch"><h3>Radar coverage</h3><button class="info" aria-expanded="false" aria-controls="h-cov" title="What these settings do">i</button></div>
+        <div class="help pop" id="h-cov" role="dialog" aria-label="About radar coverage" hidden><dl>
+          <dt>Range</dt><dd>How far out the radar looks. Targets beyond it give no plots. The scope's rings are a quarter of the range apart.</dd>
+          <dt>Full circle or sector scan</dt><dd>A full-circle radar turns all the way round. A sector radar sweeps back and forth across a wedge, like an approach radar watching one runway. Targets outside the wedge are never seen.</dd>
+          <dt>Sector width and centre</dt><dd>The wedge's size, and its direction in degrees from north.</dd>
+          <dt>Sweep time</dt><dd>Seconds for one turn, or one pass across the sector. Each target gets about one look per sweep; near a sector's edges, looks can be up to two sweeps apart. Longer sweeps mean fewer updates, so the tracker has to predict further ahead and turning targets are harder to hold.</dd>
+        </dl></div>
         <label class="sl"><span>Range</span><select id="range"><option value="800">800 m</option><option value="2000">2 km</option><option value="5000">5 km</option><option value="10000">10 km</option><option value="20000">20 km</option><option value="40000">40 km</option></select></label>
         <div class="seg" id="scan" role="group" aria-label="Scan mode"><button data-v="full" style="flex:1">Full circle</button><button data-v="sector" style="flex:1">Sector scan</button></div>
         <label class="sl"><span>Sector width <output id="secwv"></output></span><input type="range" id="secw" min="10" max="180" value="45"></label>
@@ -352,28 +422,133 @@ kbd{font:600 12px ui-monospace,Consolas,monospace;padding:2px 7px;border:1px sol
         <label class="sl"><span>Sweep time <output id="periodv"></output></span><input type="range" id="period" min="1" max="12" step="0.5" value="2"></label>
       </div>
       <div class="card grp">
-        <h3>Radar errors</h3>
+        <div class="ch"><h3>Radar errors</h3><button class="info" aria-expanded="false" aria-controls="h-err" title="What these settings do">i</button></div>
+        <div class="help pop" id="h-err" role="dialog" aria-label="About radar errors" hidden><dl>
+          <dt>σ (sigma)</dt><dd>The typical size of an error. About two-thirds of plots land within one σ of the truth.</dd>
+          <dt>Range error</dt><dd>How far off the measured distance is.</dd>
+          <dt>Bearing error</dt><dd>How far off the measured direction is. It's an angle, so it costs more metres far away: 0.15° is about 26 m sideways at 10 km.</dd>
+          <dt>Altitude error</dt><dd>How far off the measured height is.</dd>
+          <dt>Detection probability</dt><dd>The chance the radar sees a target on each look. Lower means more missed looks, so tracks have to coast or get dropped.</dd>
+          <dt>Clutter per scan</dt><dd>False plots per full scan, like returns from ground or weather. More clutter means more tentative tracks and some false ones.</dd>
+        </dl><p class="note">Radar degrade on the Run screen scales all of these. At 100%, errors are four times larger, detection falls by just over half, and up to 7 extra clutter plots appear per scan.</p></div>
         <div class="nfs" id="nsensor"></div>
         <p class="note">Errors are in range and bearing, like a real radar, so position error across the beam grows with distance. Radar degrade multiplies them.</p>
       </div>
-      <div class="card grp"><h3>Tracker</h3><div class="nfs" id="ntracker"></div></div>
       <div class="card grp">
-        <h3>Traffic and observer</h3>
+        <div class="ch"><h3>Tracker</h3><button class="info" aria-expanded="false" aria-controls="h-trk" title="What these settings do">i</button></div>
+        <div class="help pop" id="h-trk" role="dialog" aria-label="About tracker settings" hidden><dl>
+          <dt>Alpha, position gain</dt><dd>How far each new plot pulls the track's position toward it. High follows the plots closely, noise and all. Low is smoother but lags when a target turns.</dd>
+          <dt>Beta, velocity gain</dt><dd>The same for the speed and heading estimate. High reacts fast to turns but jitters. Low is steady but slow to catch up.</dd>
+          <dt>Plots to confirm</dt><dd>Hits a tentative track needs before it's confirmed. More means fewer false tracks from clutter, but real targets take longer to appear.</dd>
+          <dt>Coast before drop</dt><dd>Revisits a confirmed track survives with no plot. More rides through missed looks. Fewer drops lost tracks quickly but breaks tracks more often.</dd>
+          <dt>Gate size</dt><dd>How far from the predicted position, in σ, a plot may land and still be accepted. Bigger catches manoeuvres but can grab clutter or a neighbour's plot, which causes ID swaps.</dd>
+          <dt>Max target speed</dt><dd>How far a brand-new track's second plot may be from its first. Set it a little above the fastest target.</dd>
+          <dt>Max manoeuvre</dt><dd>Extra room in the gate for acceleration between looks. Raise it for tight turns, like mallards working the decoys.</dd>
+        </dl></div>
+        <div class="nfs" id="ntracker"></div>
+      </div>
+      <div class="card grp">
+        <div class="ch"><h3>Traffic and observer</h3><button class="info" aria-expanded="false" aria-controls="h-trf" title="What these settings do">i</button></div>
+        <div class="help pop" id="h-trf" role="dialog" aria-label="About traffic and observer" hidden><dl>
+          <dt>Extra random traffic</dt><dd>Off flies only the scenario's scripted targets. "When the sky clears" sends a new pass once everything has left. "Fixed interval" sends one every set number of seconds. Random passes come from the traffic seed, so they repeat too.</dd>
+          <dt>Observer height</dt><dd>Eye height for the 3D view. It doesn't change what the radar sees.</dd>
+        </dl></div>
         <label class="sl"><span>Extra random traffic</span><select id="tmode"><option value="off">Off: scripted targets only</option><option value="when_clear">New pass when the sky clears</option><option value="interval">New pass at a fixed interval</option></select></label>
         <label class="nf"><span>Interval <small>s</small></span><input type="number" id="tevery" min="5" step="5"></label>
         <label class="sl"><span>Observer height <output id="eyev"></output></span><input type="range" id="eye" min="1" max="60" step="0.5" value="2"></label>
       </div>
+    </div>
+    <div class="grid" id="sub-scen" hidden>
       <div class="card grp wide">
-        <h3>Profiles</h3>
-        <p class="note">Approximate field-guide and typical approach figures, not measured data. Profiles are saved inside the scenario file.</p>
+        <div class="ch"><h3>Scenarios</h3></div>
+        <p class="note">Built-in scenarios come with the app and stay as they are: Edit makes a copy for you to change. New and edited scenarios live in this session until you export them. Unsaved ones carry an orange tag, and the top bar counts them.</p>
+        <div class="row"><button id="sNewM">New duck blind scenario</button><button id="sNewA">New airport scenario</button><label class="file">Load scenario file<input type="file" id="sFile" accept=".json,application/json"></label></div>
+        <div class="pcards" id="scards"></div>
+        <p class="note" id="smsg" role="status"></p>
+        <textarea id="stxt" readonly hidden aria-label="Scenario JSON"></textarea>
+      </div>
+      <div class="card grp wide" id="sEd" hidden>
+        <div class="ch"><h3 id="sEdTitle">Scenario editor</h3><button class="info" aria-expanded="false" aria-controls="h-sed" title="How scenarios work">i</button></div>
+        <div class="help pop" id="h-sed" role="dialog" aria-label="About the scenario editor" hidden><dl>
+          <dt>Targets</dt><dd>Each target is one object, or a group of them, flying one path. Start time staggers arrivals.</dd>
+          <dt>Pass</dt><dd>A straight line past the site. "Comes from" is the compass direction it arrives from; "to the side" moves the line off the site, so 0 flies right overhead.</dd>
+          <dt>Circle</dt><dd>Duck blind only. The birds come in, circle the decoys about one and a quarter times while descending, then leave. Tight circles test the tracker's Max manoeuvre setting.</dd>
+          <dt>Runway approach</dt><dd>Airport only. Joins a 3° glide path to the runway from 18.5 km out and lands. The angle off the centreline sets where it starts.</dd>
+          <dt>Random traffic</dt><dd>Extra passes chosen from the ticked objects. They come from the traffic seed, so they repeat.</dd>
+          <dt>Seeds</dt><dd>Traffic seed fixes the paths and random traffic; sensor seed fixes the radar noise. Same seeds, same run.</dd>
+        </dl><p class="note">Radar and tracker settings travel with the scenario. To change them, open it in Run and use Radar and tracker; Export keeps whatever is set.</p></div>
+        <div class="nfs ofs">
+          <label class="nf" style="grid-column:span 2"><span>Name</span><input type="text" id="s-name" maxlength="80" autocomplete="off"></label>
+          <label class="nf"><span>Duration <small>s</small></span><input type="number" id="s-dur" min="10" max="7200" step="10"></label>
+          <label class="nf"><span>Traffic seed</span><input type="number" id="s-seedT" min="1" step="1"></label>
+          <label class="nf"><span>Sensor seed</span><input type="number" id="s-seedS" min="1" step="1"></label>
+        </div>
+        <label class="nf"><span>Description</span><input type="text" id="s-desc" maxlength="300" autocomplete="off"></label>
+        <div class="ch"><h3>Targets</h3><button id="sAddT">Add target</button></div>
+        <div id="sTargets"></div>
+        <h3>Random traffic</h3>
+        <div class="nfs ofs">
+          <label class="nf"><span>Extra random traffic</span><select id="s-tmode"><option value="off">Off: scripted targets only</option><option value="when_clear">New pass when the sky clears</option><option value="interval">New pass at a fixed interval</option></select></label>
+          <label class="nf"><span>Interval <small>s</small></span><input type="number" id="s-tevery" min="5" step="5"></label>
+        </div>
+        <div class="pool" id="sPool"></div>
+        <div class="row"><button id="sSave">Save</button><button id="sSaveRun">Save and open in Run</button><button id="sExport">Save and export .json</button><button id="sClose">Close editor</button></div>
+        <p class="note" id="sEdMsg" role="status"></p>
+      </div>
+    </div>
+    <div class="grid" id="sub-objects" hidden>
+      <div class="card grp wide">
+        <h3>Object profiles</h3>
+        <p class="note">Approximate field-guide and typical approach figures, not measured data. Profiles are saved inside the scenario file. Objects you make, change or load stay available in every scenario until you close or reload the app. Unsaved ones carry an orange tag: export them, or save a scenario that uses them, to keep them.</p>
         <div class="pcards" id="pcards"></div>
-        <details>
-          <summary>Edit profiles (JSON)</summary>
-          <p class="note"><code>cruise</code> m/s · <code>speedVar</code> fraction · <code>wingbeat</code> Hz (0 for aircraft) · <code>alt</code> and <code>flock</code> [min, max] · <code>weave</code> m · <code>formation</code> bunch, v or single · <code>shape</code> duck, goose or plane.</p>
+      </div>
+      <div class="card grp wide">
+        <div class="ch"><h3>Object editor</h3><button class="info" aria-expanded="false" aria-controls="h-obj" title="What these settings do">i</button></div>
+        <div class="help pop" id="h-obj" role="dialog" aria-label="About object settings" hidden><dl>
+          <dt>Kind and colour</dt><dd>How the object is drawn in the observer view. The radar sees every target as a single point, whatever its shape.</dd>
+          <dt>Wingspan and length</dt><dd>Its size in the view.</dd>
+          <dt>Cruise speed and variation</dt><dd>Its usual speed, and how much it speeds up and slows down around it.</dd>
+          <dt>Wingbeat</dt><dd>Flaps per second, for the picture only. Aircraft have none.</dd>
+          <dt>Height range</dt><dd>Random passes fly at a height inside this band.</dd>
+          <dt>Weave</dt><dd>How far it wanders side to side off its path. More weave is harder for the tracker to follow.</dd>
+          <dt>Group size and flies</dt><dd>How many fly together and how. Birds in a V sit a few metres apart, so the radar sees them as one.</dd>
+        </dl><p class="note">Save object keeps it for this session only. Export it from Object files to keep or share it.</p></div>
+        <p class="note">Pick an object or start a new one, set its figures and press Save object. Try it out in this session, then export it from Object files once you like it.</p>
+        <div class="row end"><label class="nf" style="flex:1 1 240px"><span>Object</span><select id="eSel"></select></label><button id="eNew">New</button><button id="eDup">Duplicate</button><button id="eDel">Remove</button></div>
+        <div class="nfs ofs">
+          <label class="nf"><span>Name</span><input type="text" id="e-name" maxlength="60" autocomplete="off"></label>
+          <label class="nf"><span>Kind</span><select id="e-shape"><option value="duck">Duck-like bird</option><option value="goose">Goose-like bird</option><option value="plane">Aircraft</option></select></label>
+          <label class="nf"><span>Flies</span><select id="e-formation"><option value="single">Alone</option><option value="bunch">In a loose bunch</option><option value="v">In a V</option></select></label>
+          <label class="nf"><span>Wingspan <small>m</small></span><input type="number" id="e-wingspan" min="0.1" step="0.1" inputmode="decimal"></label>
+          <label class="nf"><span>Length <small>m, aircraft</small></span><input type="number" id="e-length" min="1" step="1" inputmode="decimal"></label>
+          <label class="nf"><span>Cruise speed <small>m/s</small></span><input type="number" id="e-cruise" min="1" step="1" inputmode="decimal"></label>
+          <label class="nf"><span>Speed variation <small>%</small></span><input type="number" id="e-speedvar" min="0" max="90" step="1" inputmode="decimal"></label>
+          <label class="nf"><span>Wingbeat <small>flaps/s</small></span><input type="number" id="e-wingbeat" min="0" max="20" step="0.1" inputmode="decimal"></label>
+          <label class="nf"><span>Lowest height <small>m</small></span><input type="number" id="e-altlo" min="0" step="5" inputmode="decimal"></label>
+          <label class="nf"><span>Highest height <small>m</small></span><input type="number" id="e-althi" min="0" step="5" inputmode="decimal"></label>
+          <label class="nf"><span>Weave <small>m</small></span><input type="number" id="e-weave" min="0" step="0.5" inputmode="decimal"></label>
+          <label class="nf"><span>Smallest group</span><input type="number" id="e-flo" min="1" max="50" step="1" inputmode="numeric"></label>
+          <label class="nf"><span>Largest group</span><input type="number" id="e-fhi" min="1" max="50" step="1" inputmode="numeric"></label>
+          <label class="nf"><span>Colour <small>in the view</small></span><input type="color" id="e-color"></label>
+        </div>
+        <label class="tg"><input type="checkbox" id="e-traffic"> In this scenario, random traffic and Add random pass can pick it</label>
+        <div class="row"><button id="eSave">Save object</button><button id="eFly">Save and fly one now</button></div>
+        <p class="note" id="emsg" role="status"></p>
+      </div>
+      <div class="card grp wide">
+        <h3>Object files</h3>
+        <p class="note">Save objects as small JSON files to reuse later or share with others. The files stay on your computer and are yours to keep: the app stores nothing between sessions. Loaded objects join this session's objects and are offered in every scenario. A scenario you export keeps the objects it uses.</p>
+        <label class="sl"><span>Object to export</span><select id="oSel"></select></label>
+        <div class="row"><button id="oDl">Download .json</button><button id="oCopy">Copy JSON</button><label class="file">Load object file<input type="file" id="oFile" accept=".json,application/json"></label></div>
+        <details><summary>Paste an object file</summary><textarea id="oPaste" spellcheck="false" aria-label="Object file JSON to load"></textarea><div class="row"><button id="oLoad">Load pasted objects</button></div></details>
+        <p class="note" id="omsg" role="status"></p>
+        <textarea id="otxt" readonly hidden aria-label="Object file JSON"></textarea>
+      </div>
+      <details class="card wide"><summary>Edit all objects as JSON (advanced)</summary>
+        <p class="note"><code>cruise</code> m/s · <code>speedVar</code> fraction · <code>wingbeat</code> Hz (0 for aircraft) · <code>alt</code> and <code>flock</code> [min, max] · <code>weave</code> m · <code>formation</code> bunch, v or single · <code>shape</code> duck, goose or plane.</p>
           <textarea id="pjson" spellcheck="false" aria-label="Profiles JSON"></textarea>
           <div class="row"><button id="papply">Apply profiles</button><span class="note" id="pmsg" role="status"></span></div>
-        </details>
-      </div>
+      </details>
     </div>
   </div>
 </section>
@@ -432,6 +607,11 @@ textarea[hidden]{display:none}
 }
 </style>
 </div>
+<dialog id="guard" aria-labelledby="guardTitle">
+  <h3 id="guardTitle">Keep your changes?</h3>
+  <p id="guardMsg"></p>
+  <div class="row"><button id="gKeep" class="primary">Keep in this session</button><button id="gSave">Download scenario file</button><button id="gDiscard">Discard changes</button><button id="gCancel">Cancel</button></div>
+</dialog>
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

@@ -60,9 +60,10 @@ export function addTargets(W, d) {
   W.pending.sort((a, b) => a.start_s - b.start_s);
 }
 
-export function randomDef(W, R, start) {
+// only: fly this profile key (the object editor's "Save and fly one now"); otherwise pick from the traffic pool.
+export function randomDef(W, R, start, only) {
   const scn = W.scn, env = scn.environment, P = scn.profiles;
-  let pool = (scn.traffic.profiles || []).filter(k => P[k]);
+  let pool = only && P[only] ? [only] : (scn.traffic.profiles || []).filter(k => P[k]);
   if (!pool.length) pool = Object.keys(P);
   const k = pool[R.int(0, pool.length - 1)], pr = P[k];
   let g;

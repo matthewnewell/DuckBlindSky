@@ -22,7 +22,7 @@ The tracker only sees each plot's time, position, range and bearing. Every plot 
 
 ## Repeatable runs
 
-Every random number comes from a seeded generator, and the simulation advances in fixed 0.04 s steps. Running at 1×, at 64× or with **Run to end** gives byte-identical output.
+Every random number comes from a seeded generator, and the simulation advances in fixed 0.04 s steps. Running at ¼×, at 8× or with **Run to end** gives byte-identical output.
 
 | Seed | Controls |
 |---|---|
@@ -146,10 +146,19 @@ The library is in `data/profiles.json`, and a scenario can override any profile.
 | Arrival stream, 90 s spacing | Five mixed arrivals |
 | Busy hour | Twenty minutes of seeded random arrivals |
 
+## Object files (`duckblind-object/1`)
+
+An object file holds one or more profiles under `objects`, keyed by a short name made of letters, numbers, `-` and `_`. Loading one checks every field as strictly as a scenario. If the file reuses an existing name with different figures, the loaded object is renamed rather than replacing the existing one.
+
+```json
+{ "format": "duckblind-object/1", "objects": { "blue_winged_teal": { "name": "Blue-winged teal", "shape": "duck", "wingspan": 0.6, "cruise": 24, "speedVar": 0.1, "wingbeat": 4, "alt": [30, 150], "weave": 4, "flock": [1, 8], "formation": "bunch", "color": "#2a281f" } } }
+```
+
+A scenario exported from the app embeds the objects it uses, so a single scenario file is enough to replay a run.
+
 ## Roadmap
 
 - Physical limits in profiles (speed range, turn rate, climb rate) and a check of each path against them
-- An object builder (a form over the profile JSON)
-- A path editor: click waypoints on the radar scope, with an altitude table and side view
+- A freehand path editor: click waypoints on the radar scope, with an altitude table and side view (the scenario editor's pass, circle and approach paths cover the common cases today)
 - Batch runs: one scenario across N sensor seeds, with scores summarised
 - Better trackers to compare against: a Kalman filter, then global nearest neighbour or JPDA association

@@ -8,7 +8,10 @@ It's a student project for learning how radar tracking works. All the data is sy
 
 ## What it does
 
-- **A single-screen console** with three modes. **Run** shows a large radar scope with the 3D view as a swappable inset, the selected target compared with its track, the live score and the tables. **Setup** has the radar, tracker, traffic and profiles. **Analyze** has the scorecard, a chart of track error over time, saving and loading scenarios, and data export. Keyboard shortcuts: Space play or pause, R reset, E run to end, S swap views, 1 to 3 switch modes. Click the radar logo, or press ?, for an About page explaining how it works and how to read the scope.
+- **A single-screen console** with three modes. **Run** shows a large radar scope with the 3D view as a swappable inset, the selected target compared with its track, the live score and the tables. **Configure** has the radar and tracker settings, an object editor and a scenario editor. **Analyze** has the scorecard, a chart of track error over time, saving and loading scenarios, and data export. Keyboard shortcuts: Space play or pause, R reset, E run to end, S swap views, 1 to 3 switch modes. Click the radar logo, or press ?, for an About page explaining how it works and how to read the scope.
+- **An object editor.** You can create a bird or aircraft in a form (no JSON needed), set its size, speed, height band, weave and group size, try it out, and export it as a small object file to reuse or share.
+- **A scenario editor.** You can create a scenario, or copy a built-in one, and give it targets: each target is an object, a group size, a start time and a path. The paths are a pass, a circle over the decoys or a runway approach. It also sets seeds, duration and random traffic, and exports the scenario as a JSON file.
+- **An alert for unsaved work.** The app stores nothing between sessions. Objects and scenarios you make live only in the open tab until you export them. An orange badge in the top bar counts them and offers a download for each. Switching away from a scenario whose settings you've changed asks first. Closing or reloading the tab with unsaved work brings up the browser's own warning.
 - **Two settings.**
   - A duck blind on a marsh: mallards and migrating Canada geese, with a short-range radar spinning a full circle.
   - An airport: narrow-body, wide-body and regional jets flying a 3° approach from about 20 km out, with a radar scanning a 45° sector.
@@ -105,6 +108,8 @@ The JSON files contain only data. The application never runs them as code.
 | File input | Loading a scenario file that **you** choose. It's read in the browser and never uploaded. |
 | Clipboard write | The **Copy** buttons. It only runs when you click, and it never reads the clipboard. |
 | Blob download | The **Download** buttons, which save the data to your own computer |
+| `<dialog>` element | Asking whether to keep changed settings before switching scenarios |
+| `beforeunload` event | The browser's standard "Leave site?" warning when you close or reload the tab with unsaved work. It can't send or save anything. |
 | `ResizeObserver`, `requestAnimationFrame`, `matchMedia` | Layout, animation, and respecting reduced-motion settings |
 
 **Not used:** cookies, web storage, IndexedDB, service workers, WebSockets, WebRTC, iframes, plugins, `eval()` or `new Function()`, camera, microphone, location, notifications or pop-ups.
@@ -126,7 +131,7 @@ The JSON files contain only data. The application never runs them as code.
   Even if someone modified the code, the browser would block requests to any outside server. `'unsafe-inline'` applies to **styles only**: scripts are limited to the app's own files.
 - **Untrusted input is checked.** Scenario and profile files are treated as untrusted. Every numeric field must be a real number, every option must come from a fixed list, and there are size limits (duration, targets, waypoints, flock size). A file that fails any check is rejected with a message.
 - **No code injection from data.** Text from a file, such as a scenario name, is escaped before it's displayed, so it can't add markup or scripts to the page.
-- **Small and readable.** The application is about 1,100 lines of plain, commented JavaScript in nine files, so a reviewer can read all of it.
+- **Small and readable.** The application is about 1,600 lines of plain, commented JavaScript in nine files, so a reviewer can read all of it.
 
 ### How to verify these claims
 
